@@ -29,6 +29,11 @@ def show_total():
         total = total + x[1]
     info.config(text="Total: ₦" + str(total))
 
+def clear_all():
+    expenses.clear()
+    list_area.delete(0, tk.END)
+    info.config(text="Cleared!")
+
 app = tk.Tk()
 app.title("My Expense Tracker")
 
@@ -49,6 +54,9 @@ add_btn.pack()
 
 total_btn = tk.Button(app, text="Show Total", command=show_total)
 total_btn.pack()
+
+clear_btn = tk.Button(app, text="Clear All", command=clear_all)
+clear_btn.pack()
 
 list_area = tk.Listbox(app, width=40)
 list_area.pack()
